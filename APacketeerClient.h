@@ -252,12 +252,14 @@ private:
     uint8_t sendAttempts = 0;
 
     do {
-      int error = adapter.write(&START_BYTE_LOW, 1);
+      uint8_t startByteLow = START_BYTE_LOW;
+      uint8_t startByteHigh = START_BYTE_HIGH;
+      int error = adapter.write(&startByteLow, 1);
       if (error != APacketeerError::SUCCESS) {
         return error;
       }
 
-      error = adapter.write(&START_BYTE_HIGH, 1);
+      error = adapter.write(&startByteHigh, 1);
       if (error != APacketeerError::SUCCESS) {
         return error;
       }
